@@ -9,8 +9,9 @@ This project analyzes how LA Metro rail ridership in Los Angeles County has chan
 
 - 00_requirements.R - Loads and checks the required R packages for the project.
 - 01_funct_datacleaning.R - Contains functions used to clean and prepare the ridership dataset for analysis.
-- 02_funct_Plots.R - Contains functions used to create the data visualizations.
+- 02_funct_Plots.R - Contains code used to create the data visualizations.
 - 11_DataCleaning.Rmd - R Markdown file documenting the data cleaning and preparation process.
+- 21_DataAnalysis.Rmd - R Markdown file that contains the statistical analysis, regression model, and tests the hypothesis.
 - 31_DataVisualization.Rmd - R Markdown file containing the data analysis and visualizations.
 - FinalReport.Rmd - R Markdown file containing the final project report, including the research question, methodology, findings, and conclusions.
 - metro_ridership.csv - The dataset containing LA Metro ridership information used for this project.
@@ -29,4 +30,4 @@ This project analyzes how LA Metro rail ridership in Los Angeles County has chan
 
 ## Research Question
 
-How has LA Metro rail ridership in Los Angeles County changed since the COVID-19 pandemic, and to what extent have recent developments influenced its recovery compared to pre-pandemic levels?
+Has the post-pandemic recovery of LA Metro rail ridership slowed down or plateaued in recent years, and is there statistically significant evidence that the rate of recovery decreased during 2024–2026 compared to 2021–2023?
