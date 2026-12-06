@@ -36,3 +36,19 @@ metro_recovery$period <- ifelse(metro_recovery$year <= 2023,
 # Checking the number of observations in each period
 table(metro_recovery$period)
 ```
+
+# Examining the Metro Lines
+```{r}
+table(metro_recovery$line_name, metro_recovery$year)
+```
+
+# Checking zero weekday ridership by Metro line and year
+``` {r}
+metro_recovery %>%
+  group_by(line_name, year) %>%
+  summarise(
+    total_months = n(),
+    zero_months = sum(est_wkday_ridership == 0),
+    .groups = "drop"
+  )
+```
