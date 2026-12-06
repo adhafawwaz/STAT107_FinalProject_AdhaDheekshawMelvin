@@ -19,6 +19,11 @@ metro <- read.csv("metro_ridership.csv")
 # Preparing the Data
 
 ```{r}
+library(dplyr)
+library(ggplot2)
+library(sandwich)
+library(lmtest)
+
 # Keeping only the years relevant to our research question
 metro_recovery <- subset(metro, year >= 2021 & year <= 2026)
 
@@ -30,20 +35,26 @@ table(metro_recovery$year)
 
 ```{r}
 # Dividing the data into two recovery periods
-metro_recovery$period <- ifelse(metro_recovery$year <= 2023,
-                               "2021-2023", "2024-2026")
+metro_recovery$period <- ifelse(
+  metro_recovery$year <= 2023,
+  "2021-2023",
+  "2024-2026"
+)
 
 # Checking the number of observations in each period
 table(metro_recovery$period)
 ```
 
 # Examining the Metro Lines
+
 ```{r}
+# Examining observations by Metro line and year
 table(metro_recovery$line_name, metro_recovery$year)
 ```
 
-# Checking zero weekday ridership by Metro line and year
-``` {r}
+# Checking Zero Weekday Ridership by Metro Line and Year
+
+```{r}
 metro_recovery %>%
   group_by(line_name, year) %>%
   summarise(
@@ -51,4 +62,245 @@ metro_recovery %>%
     zero_months = sum(est_wkday_ridership == 0),
     .groups = "drop"
   )
+```
+
+# Aggregating Monthly Weekday Ridership
+
+```{r}
+# Creating a date column
+metro_recovery$date <- as.Date(
+  paste(
+    metro_recovery$year,
+    metro_recovery$month,
+    "01",
+    sep = "-"
+  )
+)
+
+# Combining weekday ridership across Metro lines
+metro_monthly <- metro_recovery %>%
+  group_by(year, month, date) %>%
+  summarise(
+    total_ridership = sum(est_wkday_ridership),
+    .groups = "drop"
+  ) %>%
+  arrange(date)
+
+# Examining the monthly dataset
+head(metro_monthly)
+
+# Checking the number of monthly observations
+nrow(metro_monthly)
+
+# Checking observations by year
+table(metro_monthly$year)
+```
+
+# Creating Recovery Periods for Monthly Data
+
+```{r}
+# Dividing monthly observations into two recovery periods
+metro_monthly <- metro_monthly %>%
+  mutate(
+    period = ifelse(
+      year <= 2023,
+      "2021-2023",
+      "2024-2026"
+    )
+  )
+
+# Checking observations in each period
+table(metro_monthly$period)
+```
+
+# Creating Time Variables
+
+```{r}
+# Creating variables for segmented regression
+metro_monthly <- metro_monthly %>%
+  mutate(
+    time = row_number(),
+
+    post_period = ifelse(year >= 2024, 1, 0),
+
+    post_time = ifelse(
+      year >= 2024,
+      time - 36,
+      0
+    )
+  )
+
+# Examining the updated dataset
+head(metro_monthly)
+tail(metro_monthly)
+```
+
+# Visualizing Monthly Ridership
+
+```{r}
+ggplot(
+  metro_monthly,
+  aes(x = date, y = total_ridership)
+) +
+
+  geom_line(
+    color = "steelblue",
+    linewidth = 0.8
+  ) +
+
+  geom_vline(
+    xintercept = as.Date("2024-01-01"),
+    linetype = "dashed",
+    color = "red"
+  ) +
+
+  scale_y_continuous(
+    labels = scales::comma
+  ) +
+
+  labs(
+    title = "Monthly LA Metro Weekday Ridership",
+    subtitle = "Comparing the 2021-2023 and 2024-2026 recovery periods",
+    x = "Date",
+    y = "Total Estimated Weekday Ridership"
+  ) +
+
+  theme_minimal()
+```
+
+# Fitting the Segmented Linear Regression Model
+
+```{r}
+# Fitting the segmented linear regression model
+model <- lm(
+  total_ridership ~ time + post_period +
+    post_time + factor(month),
+  data = metro_monthly
+)
+
+# Displaying regression results
+summary(model)
+```
+
+# Conducting Hypothesis Testing
+
+```{r}
+# Calculating Newey-West robust standard errors
+robust_results <- coeftest(
+  model,
+  vcov. = NeweyWest(
+    model,
+    lag = 12,
+    prewhite = FALSE,
+    adjust = TRUE
+  )
+)
+
+# Displaying robust regression results
+robust_results
+```
+
+# Calculating the One-Sided P-Value
+
+```{r}
+# Extracting the test statistic for post_time
+test_stat <- robust_results["post_time", "t value"]
+
+# Calculating the one-sided p-value
+p_value <- pt(
+  test_stat,
+  df = df.residual(model),
+  lower.tail = TRUE
+)
+
+# Displaying the p-value
+p_value
+```
+
+# Comparing Recovery Rates
+
+```{r}
+# Extracting regression coefficients
+coefficients <- coef(model)
+
+# Calculating recovery rate for 2021-2023
+recovery_rate_2021_2023 <- coefficients["time"]
+
+# Calculating recovery rate for 2024-2026
+recovery_rate_2024_2026 <-
+  coefficients["time"] + coefficients["post_time"]
+
+# Displaying recovery rates
+recovery_rate_2021_2023
+recovery_rate_2024_2026
+```
+
+# Creating a Recovery Rate Summary Table
+
+```{r}
+recovery_summary <- data.frame(
+  Period = c("2021-2023", "2024-2026"),
+
+  Monthly_Recovery_Rate = c(
+    recovery_rate_2021_2023,
+    recovery_rate_2024_2026
+  )
+)
+
+# Displaying the summary table
+recovery_summary
+```
+
+# Visualizing Regression Results
+
+```{r}
+# Adding predicted values to the dataset
+metro_monthly$predicted_ridership <- predict(model)
+
+# Plotting observed and predicted ridership
+ggplot(
+  metro_monthly,
+  aes(x = date)
+) +
+
+  geom_point(
+    aes(y = total_ridership),
+    color = "gray50",
+    alpha = 0.6
+  ) +
+
+  geom_line(
+    aes(y = predicted_ridership),
+    color = "red",
+    linewidth = 1
+  ) +
+
+  geom_vline(
+    xintercept = as.Date("2024-01-01"),
+    linetype = "dashed"
+  ) +
+
+  scale_y_continuous(
+    labels = scales::comma
+  ) +
+
+  labs(
+    title = "Segmented Regression of LA Metro Ridership",
+    subtitle = "Estimated ridership trends before and after January 2024",
+    x = "Date",
+    y = "Estimated Weekday Ridership"
+  ) +
+
+  theme_minimal()
+```
+
+# Checking Model Diagnostics
+
+```{r}
+# Examining regression diagnostic plots
+par(mfrow = c(2, 2))
+
+plot(model)
+
+par(mfrow = c(1, 1))
 ```
