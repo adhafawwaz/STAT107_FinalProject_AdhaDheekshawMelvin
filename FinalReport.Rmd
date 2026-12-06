@@ -35,6 +35,8 @@ Here is the link to the repository of our project on GitHub:
 2. Gradual post-pandemic recovery: Ridership has generally demonstrated an upward trend following the initial pandemic decline. However, recovery has been gradual and subject to fluctuations.
 3. Infrastructure developments: Recent transportation projects, such as LAX/Metro Transit Center, Regional Connector, and the D Line extension represent relevant developments that may influence rail accessibility and ridership patterns.
 4. Implications for Future Transit Planning: Understanding the relationship between infrastructure improvements, commuting patterns, and ridership demand may help policymakers identify strategies to encourage greater public transportation usage throughout Los Angeles County.
+5. Testing for a recovery slowdown: Using linear regression and hypothesis testing, we compare recovery rates between 2021–2023 and 2024–2026—while accounting for route changes and new line openings—to assess whether recovery has slowed down or plateaued. 
+
 
 
 # Data
@@ -45,9 +47,9 @@ The dataset includes the rail line, year, month, and estimated ridership for wee
 
 We imported the dataset into R, ensuring we had data from 2019 and after. We checked the variables and data types, and also checked for missing values and duplicate observations. We also checked for zero and negative ridership values. We kept the zero values because they might represent the times when certain lines were not in operation, but we are yet to confirm this.
 
-We also made two functions in R to help with cleaning the data. The first, add_date(), combines the year and month into a date column. The second, check_zeros(), checks for zero values in the ridership data. This helps us check the data and prepare it for our graphs.
+We also made two functions in R to help with cleaning the data. The first, add_date(), combines the year and month into a date column. The second, check_zeros(), checks for zero values in the ridership data. This helps us check the data and prepare it for our graphs. 
 
-Finally, we created a date column by combining the year and month. This makes it easier to create graphs showing how ridership changed over time. We did not remove any observations during this initial cleaning process, because our dataset was comprehensive and did not include easily-identifiable inconsistencies.
+Finally, we created a date column by combining the year and month. This makes it easier to create graphs showing how ridership changed over time. We did not remove any observations during this initial cleaning process, because our dataset was comprehensive and did not include easily-identifiable inconsistencies. To support our linear regression comparing 2021–2023 and 2024–2026, we also construct a continuous time index (in months), a period indicator separating 2021–2023 from 2024–2026, and indicators/notes for route changes and new line openings that affect cross-year comparability.
 
 
 # Visualization
@@ -155,7 +157,7 @@ metro %>%
 ```
 
 ## 5. Faceted Bar Chart
-This bar chart shows monthly weekday ridership for each Metro line from 2019 to 2026. All lines had a major drop in early 2020 because of the pandemic, but they have recovered at different rates. The B and D Lines are still below their pre-pandemic ridership levels, possibly because more people are working from home. Meanwhile, the A and E Lines have seen steady growth since mid-2023, with ridership eventually reaching or passing 2019 levels. This growth may be linked to the June 2023 Regional Connector opening, which made it easier for people to trave
+This bar chart shows monthly weekday ridership for each Metro line from 2019 to 2026. All lines had a major drop in early 2020 because of the pandemic, but they have recovered at different rates. The B and D Lines are still below their pre-pandemic ridership levels, possibly because more people are working from home. Meanwhile, the A and E Lines have seen steady growth since mid-2023, with ridership eventually reaching or passing 2019 levels. This growth may be linked to the June 2023 Regional Connector opening, which made it easier for people to travel.
 
 # Analysis
 First, we will clean and organize the dataset by checking for inconsistencies, duplicate observations, etc. We will then use descriptive statistics in order to summarize ridership  patterns across time periods. In particular, we will compare pre-pandemic ridership (using 2019 as our baseline) with ridership during and after the pandemic to measure the extent of recovery.
