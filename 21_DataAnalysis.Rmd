@@ -1,0 +1,38 @@
+---
+title: "21_DataAnalysis"
+output: pdf_document
+date: "2026-12-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+# Importing the Data
+
+```{r}
+metro <- read.csv("metro_ridership.csv")
+```
+
+# Preparing the Data
+
+```{r}
+# Keeping only the years relevant to our research question
+metro_recovery <- subset(metro, year >= 2021 & year <= 2026)
+
+# Checking the remaining observations
+table(metro_recovery$year)
+```
+
+# Creating Recovery Periods
+
+```{r}
+# Dividing the data into two recovery periods
+metro_recovery$period <- ifelse(metro_recovery$year <= 2023,
+                               "2021-2023", "2024-2026")
+
+# Checking the number of observations in each period
+table(metro_recovery$period)
+```
