@@ -20,7 +20,7 @@ The central question this project aims to answer is: "Has the post-pandemic reco
 
 To investigate this question, we analyze LA Metro rail ridership data from 2019 to 2026, examining changes from pre-pandemic baseline levels through the initial pandemic drop and subsequent recovery periods. Beyond visualizing long-term trends, we evaluate how structural system changes—such as the opening of the K Line (2022), the Regional Connector realignment (2023), the LAX/Metro Transit Center, and the D Line extension—affect comparability across years and individual rail lines.
 
-Moving beyond purely exploratory visualization, our primary objective is to apply statistical modeling and hypothesis testing to quantify the pace of ridership recovery. Specifically, we fit a segmented (piecewise) linear regression model comparing the monthly recovery slope during 2021–2023 against 2024–2026, while controlling for seasonal fluctuations and structural route changes. We then perform formal hypothesis tests to determine whether the post-COVID rebound has significantly decelerated or stalled out.
+Moving beyond purely exploratory visualization, our primary objective is to apply statistical modeling and hypothesis testing to quantify the pace of ridership recovery. Specifically, we fit a segmented (piecewise) linear regression model comparing the monthly recovery slope during 2021–2023 against 2024–2026, while controlling for seasonal fluctuations. We also discuss structural route changes and new line openings as limitations that may affect comparisons across years. We then perform formal hypothesis tests to determine whether the post-COVID rebound has significantly decelerated or stalled out.
 
 This analysis may benefit LA Metro transportation planners, local government officials, policymakers, and Los Angeles County residents. Understanding how ridership responds to infrastructure improvements and an overall increase in area covered, would greatly help inform future public transportation investments and transit policies.
 
@@ -35,7 +35,7 @@ Here is the link to the repository of our project on GitHub:
 2. Gradual post-pandemic recovery: Ridership has generally demonstrated an upward trend following the initial pandemic decline. However, recovery has been gradual and subject to fluctuations.
 3. Infrastructure developments: Recent transportation projects, such as LAX/Metro Transit Center, Regional Connector, and the D Line extension represent relevant developments that may influence rail accessibility and ridership patterns.
 4. Implications for Future Transit Planning: Understanding the relationship between infrastructure improvements, commuting patterns, and ridership demand may help policymakers identify strategies to encourage greater public transportation usage throughout Los Angeles County.
-5. Testing for a recovery slowdown: Using linear regression and hypothesis testing, we compare recovery rates between 2021–2023 and 2024–2026—while accounting for route changes and new line openings—to assess whether recovery has slowed down or plateaued. 
+5. Statistical evidence of a recovery slowdown: Our segmented linear regression analysis found that the estimated monthly ridership growth rate decreased from approximately 2,043 riders during 2021–2023 to 616 riders during 2024–2026. The one-sided hypothesis test produced a p-value of approximately 0.0040, providing statistically significant evidence that the rate of ridership recovery slowed down. However, ridership continued to increase at a slower rate rather than reaching a complete plateau.
 
 
 
@@ -160,11 +160,41 @@ metro %>%
 This bar chart shows monthly weekday ridership for each Metro line from 2019 to 2026. All lines had a major drop in early 2020 because of the pandemic, but they have recovered at different rates. The B and D Lines are still below their pre-pandemic ridership levels, possibly because more people are working from home. Meanwhile, the A and E Lines have seen steady growth since mid-2023, with ridership eventually reaching or passing 2019 levels. This growth may be linked to the June 2023 Regional Connector opening, which made it easier for people to travel.
 
 # Analysis
-First, we will clean and organize the dataset by checking for inconsistencies, duplicate observations, etc. We will then use descriptive statistics in order to summarize ridership  patterns across time periods. In particular, we will compare pre-pandemic ridership (using 2019 as our baseline) with ridership during and after the pandemic to measure the extent of recovery.
+To investigate whether LA Metro rail ridership recovery slowed down in recent years, we conducted a segmented linear regression analysis using monthly estimated weekday ridership data from January 2021 through May 2026.
 
-Next, we will plan to create data visualizations, such as line graphs, histograms, and bar graphs, to illustrate the ridership fluctuations across a period of time. These visualizations will help identify declines, recovery periods, and potential changes corresponding with infrastructure developments.
+We first aggregated the estimated weekday ridership across all available Metro rail lines for each month to create a monthly systemwide ridership measure. This resulted in 65 monthly observations, consisting of 36 observations from 2021–2023 and 29 observations from 2024–2026.
 
-In addition, we may conduct hypothesis tests to determine whether the differences between pre-pandemic and post-pandemic ridership levels are statistically significant. We also plan to calculate percentage changes and recovery rates relative to 2019 to quantify how closely ridership has returned to its past peaks.
+We divided the data into two periods: an earlier recovery period (2021–2023) and a later recovery period (2024–2026). We then created a continuous monthly time variable, an indicator for the later period, and a variable measuring time since January 2024.
 
-Lastly, we hope to identify whether infrastructure changes correspond with noticeable increases in ridership. We expect to find that despite the fact ridership hasn't fully recovered past pre-pandemic levels, we would still anticipate improvements in transit accessiblity contributing to increased usage.
+We fitted a segmented linear regression model to estimate changes in ridership over time. The model included monthly seasonal indicators to account for recurring differences in ridership throughout the year.
 
+## Hypothesis Testing
+
+Our primary objective was to determine whether the monthly ridership growth rate decreased during 2024–2026 compared to 2021–2023.
+
+We tested the following hypotheses:
+
+- **Null hypothesis (H₀):** The monthly ridership growth rate did not decrease during 2024–2026 compared to 2021–2023.
+- **Alternative hypothesis (Hₐ):** The monthly ridership growth rate decreased during 2024–2026 compared to 2021–2023.
+
+We used a significance level of 0.05. To account for potential autocorrelation and heteroskedasticity in the monthly observations, we calculated Newey-West robust standard errors.
+
+## Regression Results
+
+The estimated monthly ridership growth rate during 2021–2023 was approximately 2,042.62 riders per month.
+
+During 2024–2026, the estimated monthly growth rate decreased to approximately 615.89 riders per month. This represents a reduction of approximately 1,426.73 riders in the estimated monthly growth rate.
+
+The Newey-West robust regression results showed that the change in the monthly growth rate was statistically significant. The corresponding one-sided hypothesis test produced a p-value of approximately 0.0040, which is below our significance level of 0.05.
+
+Therefore, we reject the null hypothesis and find statistically significant evidence that LA Metro rail ridership recovery slowed down during 2024–2026 compared to 2021–2023.
+
+However, the estimated growth rate during the later period remained positive. This suggests that ridership continued to increase, but at a slower rate. Therefore, our results support a slowdown in recovery rather than a complete plateau.
+
+## Limitations
+
+There are several limitations to our analysis. First, the dataset contains changes in rail line availability and configuration over time. For example, the D Line appears in the dataset beginning in 2025, while the L Line is no longer represented in 2026. These changes may affect the comparability of the aggregated ridership estimates across years.
+
+Second, our analysis uses the sum of estimated weekday ridership across individual rail lines. This measure should not necessarily be interpreted as a count of unique individual passengers across the entire system.
+
+Finally, although our regression accounts for monthly seasonal patterns, it does not explicitly control for every infrastructure development, service change, or external factor that may have influenced ridership. Therefore, the observed slowdown should not be interpreted as proof that any single infrastructure project or event caused the change.
