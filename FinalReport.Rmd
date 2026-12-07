@@ -49,8 +49,7 @@ For our statistical analysis, we constructed a monthly time index and period ind
 
 # Visualization
 
-```{r setup, echo=FALSE, message=FALSE, warning=FALSE,
-      fig.width=8, fig.height=3.5, out.width="90%"}
+```{r setup, echo=FALSE}
 library(dplyr)
 library(ggplot2)
 
