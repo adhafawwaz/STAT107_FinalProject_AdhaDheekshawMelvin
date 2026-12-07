@@ -211,3 +211,15 @@ Although changes to the Metro system may influence ridership, further analysis i
 
 
 # Summary of Contributions
+
+## Dheekshaw Gopinath
+I am responsible for the data cleaning and preparation process. I collected the dataset, expanded it to include 2019, and checked it for missing, duplicate, zero, and negative ridership values. I created functions to check for these zero values and prepare dates. I also simplified the visualizations by removing graphs that did not clearly represent the data. I began the statistical analysis by separating the data into two recovery periods.
+
+I updated the README to make it easier for other people to reproduce the results. I also made changes to the final report throughout the project and wrote the conclusion based on our statistical findings. I made sure the necessary packages were included and generated the final PDF for submission.
+
+
+## Adha Syarkhroza
+
+
+## Melvin Tambriz
+
