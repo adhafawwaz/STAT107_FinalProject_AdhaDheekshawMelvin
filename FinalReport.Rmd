@@ -7,6 +7,15 @@ output:
   html_document: default
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(ggplot2)
+library(dplyr)
+
+metro <- read.csv("metro_ridership.csv")
+metro$date <- as.Date(paste(metro$year, metro$month, "01", sep = "-"))
+```
+
 \begin{center}
 {\LARGE \textbf{Analyzing the Post-Pandemic Fluctuation of Metro Rail Ridership in Los Angeles}}
 \end{center}
@@ -49,7 +58,8 @@ For our statistical analysis, we constructed a monthly time index and period ind
 
 # Visualization
 
-```{r setup, echo=FALSE}
+```{r first-plot, echo=FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=3.5, out.width="90%"}
+
 library(dplyr)
 library(ggplot2)
 
