@@ -14,6 +14,7 @@ This project analyzes how LA Metro rail ridership in Los Angeles County has chan
 - 21_DataAnalysis.Rmd - R Markdown file that contains the statistical analysis, regression model, and tests the hypothesis.
 - 31_DataVisualization.Rmd - R Markdown file containing the data analysis and visualizations.
 - FinalReport.Rmd - R Markdown file containing the final project report, including the research question, methodology, findings, and conclusions.
+- FinalReport.pdf - The final compiled PDF of the project report.
 - metro_ridership.csv - The dataset containing LA Metro ridership information used for this project.
 - README.md - Provides an overview of the project files and instructions for reproducing the results.
 
