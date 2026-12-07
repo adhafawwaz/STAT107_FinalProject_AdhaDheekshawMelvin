@@ -49,7 +49,8 @@ For our statistical analysis, we constructed a monthly time index and period ind
 
 # Visualization
 
-```{r setup, echo=FALSE}
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE,
+      fig.width=8, fig.height=3.5, out.width="90%"}
 library(dplyr)
 library(ggplot2)
 
@@ -107,7 +108,14 @@ ggplot(metro, aes(x = month, y = est_wkday_ridership, color = as.factor(year))) 
     y = "Estimated Weekday Ridership",
     color = "Year"
   ) +
-  theme_bw()
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      size = 7
+    )
+  )
 ```
 
 ## 3. Faceted Line Graph
@@ -148,7 +156,14 @@ metro %>%
     x = "Date",
     y = "Estimated Weekday Ridership"
   ) +
-  theme_bw()
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      size = 7
+    )
+  )
 ```
 
 ## 5. Faceted Bar Chart
