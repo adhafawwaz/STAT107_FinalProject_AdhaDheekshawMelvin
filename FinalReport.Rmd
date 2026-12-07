@@ -208,3 +208,6 @@ Finally, although our regression accounts for monthly seasonal patterns, it does
 Our analysis shows that the LA metro rail ridership has been recovering gradually since the COVID-19 pandemic. However, the rate of this recovery has decreased in recent years. The estimated monthly growth rate decreased from approximately 2,043 riders during 2021-2023 to 616 riders during 2024-2026. With a p-value of 0.004, we find statistically significant evidence that points toward the rate of recovery slowing down.
 
 Although changes to the Metro system may influence ridership, further analysis is needed in order to understand their individual effects.These findings may help transportation planners make more informed decisions about future public transportation developments.
+
+
+# Summary of Contributions
