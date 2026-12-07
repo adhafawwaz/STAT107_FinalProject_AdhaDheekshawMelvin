@@ -1,7 +1,7 @@
 ---
 title: 'STAT 107 Final Report'
 author: "Adha Syakhroza, Dheekshaw Gopinath, Melvin Tambriz"
-date: 'Due 2026-10-30'
+date: 'Due 2026-12-06'
 output:
   pdf_document: default
   html_document: default
@@ -198,3 +198,9 @@ There are several limitations to our analysis. First, the dataset contains chang
 Second, our analysis uses the sum of estimated weekday ridership across individual rail lines. This measure should not necessarily be interpreted as a count of unique individual passengers across the entire system.
 
 Finally, although our regression accounts for monthly seasonal patterns, it does not explicitly control for every infrastructure development, service change, or external factor that may have influenced ridership. Therefore, the observed slowdown should not be interpreted as proof that any single infrastructure project or event caused the change.
+
+# Conclusion
+
+Our analysis shows that the LA metro rail ridership has been recovering graduaally since the COVID-19 pandemic. However, the rate of this recovery has decreased in recent years. THe estimated monthly growth rate decreased from approximately 2,043 riders during 2021-2023 to 616 riders during 2024-2026. With a p-value of 0.004, we find statistically significant evidence that points toward the rate of recovery slowing down.
+
+Although changes to the Metro system may influence ridership, further analysis is needed in order to understand their individual effects.These findings may help transportation planners make more informed decisions about future public transportation developments.
