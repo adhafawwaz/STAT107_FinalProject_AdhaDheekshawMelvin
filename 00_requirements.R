@@ -1,24 +1,34 @@
-if (!require(tidyverse)) {       ## If package is not installed  
-  install.packages("tidyverse") ## Install
-  library(tidyverse)            ## Load package to environment.
+if (!require(tidyverse)) {    
+  install.packages("tidyverse")
+  library(tidyverse)          
 }
 
-if (!require(readxl)) {       ## If package is not installed  
-  install.packages("readxl") ## Install
-  library(readxl)            ## Load package to environment.
+if (!require(readxl)) {      
+  install.packages("readxl") 
+  library(readxl)         
 }
 
-if (!require(magrittr)) {       ## If package is not installed  
-  install.packages("magrittr") ## Install
-  library(magrittr)            ## Load package to environment.
+if (!require(magrittr)) {
+  install.packages("magrittr") 
+  library(magrittr)         
 }
 
-if (!require(ggplot2)) {       ## If package is not installed  
-  install.packages("ggplot2") ## Install
+if (!require(ggplot2)) {     
+  install.packages("ggplot2") 
   library(ggplot2)
 }
 
-if (!require(dplyr)) {       ## If package is not installed  
-  install.packages("dplyr") ## Install
+if (!require(dplyr)) {     
+  install.packages("dplyr") 
   library(dplyr)
+}
+
+if (!require(sandwich)) {
+  install.packages("sandwich")
+  library(sandwich)
+}
+
+if (!require(lmtest)) {
+  install.packages("lmtest")
+  library(lmtest)
 }
