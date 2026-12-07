@@ -222,4 +222,4 @@ I updated the README to make it easier for other people to reproduce the results
 
 
 ## Melvin Tambriz
-
+I was responsible for creating the visuals for our project, ensuring that they were clear and organized. In addition to designing the visuals, I provided analysis and explanations to help interpret the information. I also contributed to the overall project by helping with minor problems and assisting with tasks whenever needed. 
